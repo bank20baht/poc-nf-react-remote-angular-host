@@ -1,31 +1,30 @@
 {
-  "name": "react-remote",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "name": "federation-demo1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "build:remote": "tsc build/build.ts --outDir dist && node dist/build.js",
+    "build": "npm run build:remote ",
+    "watch": "npm run build:remote -- --watch",
+    "start:remote": "live-server dist/mfe1 --port=3001 --cors",
+    "start": "npm run start:remote"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@softarc/native-federation": "^2.0.0",
+    "@softarc/native-federation-esbuild": "^2.0.0",
+    "@types/node": "^20.5.9",
+    "concurrently": "^8.2.1",
+    "esbuild": "^0.19.2",
+    "json5": "^2.2.3",
+    "live-server": "^1.2.2",
+    "typescript": "^5.2.2"
   },
   "dependencies": {
-    "@module-federation/vite": "^1.11.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "@types/node": "^24.10.1",
-    "@types/react": "^19.2.5",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react-swc": "^4.2.2",
-    "eslint": "^9.39.1",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "globals": "^16.5.0",
-    "typescript": "~5.9.3",
-    "typescript-eslint": "^8.46.4",
-    "vite": "^7.2.4"
+    "@softarc/native-federation-runtime": "^2.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   }
 }
