@@ -1,2 +1,17 @@
-<div>Hello</div>
+<div style="padding: 12px; border: 1px solid #ccc; margin-top: 10px">
+  <h2>Angular ⇄ React Bridge</h2>
+  <p>
+    จาก React: <strong>{{ fromReact }}</strong>
+  </p>
+
+  <input
+    type="text"
+    [ngModel]="toReact"
+    (ngModelChange)="dispatchToReact()"
+    placeholder="ข้อความที่จะส่งไป React"
+  />
+
+  <button (click)="dispatchToReact()">ส่งไป React (REMOTE_LISTEN_EVENT)</button>
+</div>
+
 <router-outlet />
